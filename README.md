@@ -7,6 +7,33 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Ответы на вопросы
+
+1. Перечислите список composer-пакетов, которые использует фреймворк Laravel после установки.
+fakerphp/faker       1.24.1  Faker is a PHP library that generates fake data for you.
+laravel/framework    12.49.0 The Laravel Framework.
+laravel/pail         1.2.4   Easily delve into your Laravel application's log files directly from the command line.
+laravel/pint         1.27.0  An opinionated code formatter for PHP.
+laravel/sail         1.52.0  Docker files for running a basic Laravel application.
+laravel/tinker       2.11.0  Powerful REPL for the Laravel framework.
+mockery/mockery      1.6.12  Mockery is a simple yet flexible PHP mock object framework
+nunomaduro/collision 8.8.3   Cli error handling for console/command-line PHP applications.
+phpunit/phpunit      11.5.50 The PHP Unit Testing framework.
+
+2. Изучите директорию config и опишите какие файлы хранятся в этой директории.
+app.php — основные настройки приложения
+auth.php — аутентификация
+cache.php — драйвер кеша
+filesystems.php — файловые хранилища
+logging.php — каналы логирования
+mail.php — почта
+queue.php — очереди 
+services.php — ключи/настройки внешних сервисов
+session.php — сессии 
+
+3. В какой директории хранятся основные файлы (классы) с бизнес-логикой приложения?
+Основные классы приложения хранятся в директории app
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
