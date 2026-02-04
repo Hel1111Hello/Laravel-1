@@ -18,25 +18,35 @@ class StudentController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(Group $group)
     {
-        //
+        return view('students.create', compact('group'));
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request, Group $group)
     {
-        //
+        $validated = $request->validate([
+            'surname' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255'],
+        ]);
+
+        $student = $group->students()->create($validated);
+
+        return redirect()->route('groups.show', $group);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Group $group, Student $student)
     {
-        //
+        // защита от просмотра "чужого" студента в другой группе
+        abort_unless($student->group_id === $group->id, 404);
+
+        return view('students.show', compact('group', 'student'));
     }
 
     /**
