@@ -9,30 +9,29 @@
 
 ## Ответы на вопросы
 
-1. Перечислите список composer-пакетов, которые использует фреймворк Laravel после установки.
-fakerphp/faker       1.24.1  Faker is a PHP library that generates fake data for you.
-laravel/framework    12.49.0 The Laravel Framework.
-laravel/pail         1.2.4   Easily delve into your Laravel application's log files directly from the command line.
-laravel/pint         1.27.0  An opinionated code formatter for PHP.
-laravel/sail         1.52.0  Docker files for running a basic Laravel application.
-laravel/tinker       2.11.0  Powerful REPL for the Laravel framework.
-mockery/mockery      1.6.12  Mockery is a simple yet flexible PHP mock object framework
-nunomaduro/collision 8.8.3   Cli error handling for console/command-line PHP applications.
-phpunit/phpunit      11.5.50 The PHP Unit Testing framework.
+### Для чего нужны миграции? Какую роль они играют?
 
-2. Изучите директорию config и опишите какие файлы хранятся в этой директории.
-app.php — основные настройки приложения
-auth.php — аутентификация
-cache.php — драйвер кеша
-filesystems.php — файловые хранилища
-logging.php — каналы логирования
-mail.php — почта
-queue.php — очереди 
-services.php — ключи/настройки внешних сервисов
-session.php — сессии 
+Миграции в Laravel используются для управления структурой базы данных и её версионирования.  
+Они позволяют описывать изменения схемы базы данных в виде кода.
 
-3. В какой директории хранятся основные файлы (классы) с бизнес-логикой приложения?
-Основные классы приложения хранятся в директории app
+Миграции решают следующие проблемы:
+- позволяют хранить структуру базы данных в системе контроля версий;
+- обеспечивают одинаковую структуру БД у всех разработчиков проекта;
+- упрощают перенос проекта между окружениями (локальное, тестовое, продакшн);
+- дают возможность откатывать изменения базы данных с помощью команды `rollback`.
+
+---
+
+### Для чего нужен Eloquent ORM?
+
+Eloquent ORM — это объектно-реляционное отображение (ORM), которое позволяет работать с базой данных через PHP-классы и объекты вместо написания SQL-запросов вручную.
+
+Eloquent ORM:
+- связывает таблицы базы данных с моделями приложения;
+- позволяет выполнять CRUD-операции с помощью удобного и читаемого синтаксиса;
+- упрощает работу с отношениями между сущностями (one-to-many, many-to-many и др.);
+- снижает количество SQL-кода и вероятность ошибок;
+- повышает читаемость и поддерживаемость кода.
 
 ## About Laravel
 
